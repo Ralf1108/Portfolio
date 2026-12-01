@@ -8,6 +8,8 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 - **Keep it simple.** One static `index.html` with inline CSS. No framework, no build step, no JavaScript.
 - **Mobile first.** Most visitors open the link on a phone: cards stacked, large tap targets
   (buttons ≥ 46 px high), no horizontal overflow at 375 px width.
+- **Desktop: cards side by side.** From 760 px width two columns (max. page width 1120 px);
+  in a row the buttons line up at the bottom of the cards. Below 760 px one column.
 - **All visible text in English** (page, alt texts, README). The conversation with Ralf is in German.
 - **No email address** or other contact data on the page. Only the link to the GitHub profile.
 - Light and dark theme follow the device (`prefers-color-scheme`).
@@ -45,6 +47,7 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 - Adding a project: read its README (GitHub API, no `gh` CLI installed), pick a screenshot, add a
   card to `index.html`, an entry to `README.md` and a row to the table above.
-- Check the phone layout before committing: Edge headless with the page in a 375 px wide iframe
+- Check the desktop layout (`--window-size=1440,1500`) and the phone layout before committing.
+  Phone: Edge headless with the page in a 375 px wide iframe
   (a plain `--window-size=390,...` renders wider than 390 px and looks cut off).
 - Commit and push to `main`; GitHub Pages publishes within about a minute.
