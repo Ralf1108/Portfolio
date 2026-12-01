@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" width="1000" height="625" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6ea8fe"/>
+    </marker>
+    <g id="lock">
+      <rect x="-13" y="-4" width="26" height="20" rx="4" fill="#f5c451"/>
+      <path d="M-8 -4v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#f5c451" stroke-width="4"/>
+    </g>
+    <g id="browser">
+      <rect width="220" height="140" rx="12" fill="#1c2029" stroke="#343b49" stroke-width="2"/>
+      <path d="M0 12a12 12 0 0 1 12-12h196a12 12 0 0 1 12 12v18H0z" fill="#262b36"/>
+      <circle cx="18" cy="15" r="5" fill="#ff6b6b"/><circle cx="34" cy="15" r="5" fill="#f5c451"/><circle cx="50" cy="15" r="5" fill="#51cf66"/>
+    </g>
+  </defs>
+  <rect width="1000" height="625" fill="#0f1115"/>
+
+  <!-- left browser -->
+  <use href="#browser" x="40" y="242"/>
+  <text x="150" y="312" fill="#e8eaf0" font-size="22" font-weight="600" text-anchor="middle">Alice</text>
+  <text x="150" y="342" fill="#9aa1b1" font-size="16" text-anchor="middle">game · encrypts</text>
+
+  <!-- right browsers -->
+  <use href="#browser" x="740" y="110"/>
+  <text x="850" y="180" fill="#e8eaf0" font-size="22" font-weight="600" text-anchor="middle">Bob</text>
+  <text x="850" y="210" fill="#9aa1b1" font-size="16" text-anchor="middle">decrypts · game</text>
+  <use href="#browser" x="740" y="375"/>
+  <text x="850" y="445" fill="#e8eaf0" font-size="22" font-weight="600" text-anchor="middle">Carol</text>
+  <text x="850" y="475" fill="#9aa1b1" font-size="16" text-anchor="middle">decrypts · game</text>
+
+  <!-- relay -->
+  <rect x="380" y="212" width="240" height="200" rx="16" fill="#16243d" stroke="#6ea8fe" stroke-width="2.5"/>
+  <text x="500" y="270" fill="#e8eaf0" font-size="28" font-weight="700" text-anchor="middle">BlindSwitch</text>
+  <text x="500" y="302" fill="#9aa1b1" font-size="17" text-anchor="middle">relay server</text>
+  <rect x="410" y="326" width="180" height="56" rx="10" fill="#0f1115" stroke="#343b49"/>
+  <text x="500" y="350" fill="#e8eaf0" font-size="16" text-anchor="middle">room 3f9a…</text>
+  <text x="500" y="371" fill="#9aa1b1" font-size="14" text-anchor="middle">cannot read anything</text>
+
+  <!-- arrows -->
+  <line x1="262" y1="312" x2="374" y2="312" stroke="#6ea8fe" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="622" y1="280" x2="734" y2="200" stroke="#6ea8fe" stroke-width="3" marker-end="url(#arr)"/>
+  <line x1="622" y1="344" x2="734" y2="424" stroke="#6ea8fe" stroke-width="3" marker-end="url(#arr)"/>
+  <use href="#lock" x="318" y="282"/>
+  <use href="#lock" x="678" y="222"/>
+  <use href="#lock" x="678" y="372"/>
+
+  <text x="500" y="560" fill="#9aa1b1" font-size="20" text-anchor="middle">Encrypted in the browser. The relay only passes on sealed packets.</text>
+</svg>
