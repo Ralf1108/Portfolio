@@ -38,9 +38,9 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 | Project | Repo | Website |
 |---|---|---|
-| RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
+| RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 
 ## Workflow
