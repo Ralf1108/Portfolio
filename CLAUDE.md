@@ -36,10 +36,14 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 ## Projects
 
+In this order on the page (desktop: two per row): the BAR tools, then the games, then RunThemAll and BlindSwitch.
+
 | Project | Repo | Website |
 |---|---|---|
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
+| Sandbox War | https://github.com/Ralf1108/SandboxWar | https://ralf1108.github.io/SandboxWar/ |
+| TinkerClick | https://github.com/Ralf1108/TinkerClick | https://ralf1108.github.io/TinkerClick/ |
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 
