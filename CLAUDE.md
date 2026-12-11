@@ -25,13 +25,15 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 ## A project card
 
-- **Screenshot**: taken from the project's GitHub README (`docs/...`), resized to 1000 px wide and
+- **Screenshot**: taken from the project's GitHub README (`docs/...`) or, if the live site has changed since,
+  a fresh headless-Edge screenshot of the live site, resized to 1000 px wide and
   converted to WebP. If the repo has no screenshot (e.g. a server), draw a simple SVG in the
   page's colors based on the README's diagram. Set `width`/`height` on the `<img>`.
   The image links to the website, or to the repo if there is none.
 - **Title**, then **2–3 sentences** describing what it is, based on the README.
 - **Tags**: languages/topics, e.g. `JavaScript · Emulation · Web`.
-- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War
+- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War and RunThemAll,
+  `LAN multiplayer` on BAR Level Editor
   (`<span class="badge">` with a small icon).
 - **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
   otherwise only `View on GitHub` (primary).
