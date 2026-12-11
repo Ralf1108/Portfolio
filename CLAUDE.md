@@ -31,6 +31,8 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
   The image links to the website, or to the repo if there is none.
 - **Title**, then **2–3 sentences** describing what it is, based on the README.
 - **Tags**: languages/topics, e.g. `JavaScript · Emulation · Web`.
+- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War
+  (`<span class="badge">` with a small icon).
 - **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
   otherwise only `View on GitHub` (primary).
 
