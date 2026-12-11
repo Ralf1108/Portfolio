@@ -37,6 +37,7 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
   (`<span class="badge">` with a small icon).
 - **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
   otherwise only `View on GitHub` (primary).
+  Games (Sandbox War, TinkerClick, CouchFight) say `▶ Play in browser` instead of `Open website`.
 
 ## Projects
 
