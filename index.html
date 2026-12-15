@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ralf Kornelius – Projects</title>
-<meta name="description" content="Projects by Ralf Kornelius: BAR Unit Comparer, BAR Level Editor, Sandbox War, TinkerClick, CouchFight, Realms of Arkania Bugfix, RunThemAll and BlindSwitch.">
+<meta name="description" content="Projects by Ralf Kornelius: BAR Unit Comparer, BAR Level Editor, Sandbox War, TinkerClick, CouchFight, Realms of Arkania Mod, RunThemAll and BlindSwitch.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <style>
@@ -53,6 +53,8 @@
   }
   .badge svg { width: 14px; height: 14px; fill: currentColor; }
   .tags { color: var(--muted); font-size: .85rem; margin: -8px 0 14px; }
+  .credit { color: var(--muted); font-size: .75rem; margin: -10px 0 14px; }
+  .credit a { color: inherit; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
   .btn {
     flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -152,13 +154,14 @@
     </article>
 
     <article>
-      <a class="shot" href="https://github.com/Ralf1108/RealmsOfArkaniaMod" aria-label="Open Realms of Arkania Bugfix on GitHub">
-        <img src="img/realmsofarkania.svg" width="1000" height="625" alt="Diagram: readable C source of Blade of Destiny builds a byte-identical original and a bug-fix build with 306 fixes">
+      <a class="shot" href="https://github.com/Ralf1108/RealmsOfArkaniaMod" aria-label="Open Realms of Arkania Mod on GitHub">
+        <img src="img/realmsofarkania.webp" width="1000" height="625" alt="Box contents of the 1992 DOS game Die Schicksalsklinge: manual, map, floppy disks and registration card">
       </a>
       <div class="body">
-        <h2>Realms of Arkania Bugfix</h2>
-        <p>The 1992 DOS RPG <em>Realms of Arkania: Blade of Destiny</em> as readable C source code that rebuilds a byte-identical executable with the original Borland compiler – based on the Bright-Eyes project. On top: an unofficial bug-fix build with 306 original bugs fixed, 34 years after release, savegame compatible and with a live dice log. Playable without a compiler via a patch for the GOG version (German).</p>
+        <h2>Realms of Arkania Mod</h2>
+        <p>The 1992 DOS RPG <em>Realms of Arkania: Blade of Destiny</em> (German: <em>Die Schicksalsklinge</em>), reverse-engineered into readable C source that rebuilds a byte-identical executable – based on the Bright-Eyes project. <strong>The goal:</strong> separate the base game from its adventure, so new adventures can be played with the engine and world of Blade of Destiny. Along the way: an unofficial bug-fix build with 306 original bugs fixed, savegame compatible, playable via a patch for the GOG version.</p>
         <div class="tags">C · Reverse engineering · DOS</div>
+        <div class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Dsa-schicksalsklinge-box-content.jpg">Kungfuman</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped</div>
         <div class="links">
           <a class="btn primary" href="https://github.com/Ralf1108/RealmsOfArkaniaMod"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View on GitHub</a>
         </div>
