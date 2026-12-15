@@ -32,8 +32,8 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
   The image links to the website, or to the repo if there is none.
 - **Title**, then **2–3 sentences** describing what it is, based on the README.
 - **Tags**: languages/topics, e.g. `JavaScript · Emulation · Web`.
-- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War and RunThemAll,
-  `LAN multiplayer` on BAR Level Editor, `Couch co-op` on CouchFight
+- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War, RunThemAll and CouchFight,
+  `LAN multiplayer` on BAR Level Editor
   (`<span class="badge">` with a small icon).
 - **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
   otherwise only `View on GitHub` (primary).
@@ -41,7 +41,7 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 ## Projects
 
-In this order on the page (desktop: two per row): the BAR tools, then the games, then RunThemAll and BlindSwitch.
+In this order on the page (desktop: two per row): the BAR tools, then the games, then Realms of Arkania Bugfix, RunThemAll and BlindSwitch.
 
 | Project | Repo | Website |
 |---|---|---|
@@ -50,6 +50,7 @@ In this order on the page (desktop: two per row): the BAR tools, then the games,
 | Sandbox War | https://github.com/Ralf1108/SandboxWar | https://ralf1108.github.io/SandboxWar/ |
 | TinkerClick | https://github.com/Ralf1108/TinkerClick | https://ralf1108.github.io/TinkerClick/ |
 | CouchFight | https://github.com/Ralf1108/CouchFight | https://ralf1108.github.io/CouchFight/ |
+| Realms of Arkania Bugfix | https://github.com/Ralf1108/RealmsOfArkaniaMod | – |
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 

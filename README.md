@@ -8,7 +8,8 @@ A simple overview of my projects:
 - [BAR Level Editor](https://github.com/Ralf1108/BARLevelEditor) – level editor and game modes for Beyond All Reason, with LAN multiplayer
 - [Sandbox War](https://ralf1108.github.io/SandboxWar/) – 3D combat sandbox with eight vehicles and far too many weapons, in the browser, with multiplayer for up to 8 players
 - [TinkerClick](https://ralf1108.github.io/TinkerClick/) – physics puzzle about building chain reactions, in the browser
-- [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser, couch co-op for up to 4 players on one device
+- [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser with eight floors and bosses, up to 4 players on one device or online
+- [Realms of Arkania Bugfix](https://github.com/Ralf1108/RealmsOfArkaniaMod) – readable C source of the 1992 DOS RPG Blade of Destiny, byte-identical rebuild plus a bug-fix build with 306 fixes
 - [RunThemAll](https://ralf1108.github.io/RunThemAll/) – old DOS and Windows programs, retro games and whole operating systems in the browser, with encrypted multiplayer
 - [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll and Sandbox War)
 
