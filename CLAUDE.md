@@ -33,6 +33,10 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
   Third-party photos only with a free license, credited in a small line under the tags.
 - **Title**, then **2–3 sentences** describing what it is, based on the README.
 - **Tags**: languages/topics, e.g. `JavaScript · Emulation · Web`.
+- **Dates** under the tags: first and last own commit and the number of own commits
+  (`<div class="dates">`), e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Taken from the local clones in `D:\Projects\<repo>`
+  after `git fetch --all`: `git log --all --author=Ralf --format=%ad --date=short` (own commits only, RealmsOfArkaniaMod is a fork).
+  Refresh all cards and the "as of" date in the footer whenever the page is updated.
 - **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War, RunThemAll and CouchFight,
   `LAN multiplayer` on BAR Level Editor
   (`<span class="badge">` with a small icon).
