@@ -42,18 +42,18 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 ## Projects
 
-In this order on the page (desktop: two per row): BAR Unit Comparer | BAR Level Editor, CouchFight | Sandbox War,
-TinkerClick | RunThemAll, Realms of Arkania Mod (alone, centered), BlindSwitch | BlindSwitchClient.
+In this order on the page (desktop: two per row), games first: CouchFight | Sandbox War, TinkerClick | RunThemAll,
+BAR Unit Comparer | BAR Level Editor, Realms of Arkania Mod (alone, centered), BlindSwitch | BlindSwitchClient.
 With an odd number of cards, the lone card gets `class="solo"` (centered, half width on desktop).
 
 | Project | Repo | Website |
 |---|---|---|
-| BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
-| BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
 | CouchFight | https://github.com/Ralf1108/CouchFight | https://ralf1108.github.io/CouchFight/ |
 | Sandbox War | https://github.com/Ralf1108/SandboxWar | https://ralf1108.github.io/SandboxWar/ |
 | TinkerClick | https://github.com/Ralf1108/TinkerClick | https://ralf1108.github.io/TinkerClick/ |
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
+| BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
+| BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
 | Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod (link to branch `modularisierung`, the adventure project) | – |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
