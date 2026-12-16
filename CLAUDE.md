@@ -18,7 +18,7 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
 
 | File | Content |
 |---|---|
-| `index.html` | the page: header (name, one line, pill "Built with “a little” help of Claude" with a drawn Claude-style spark), one `<article>` card per project, footer with GitHub profile link |
+| `index.html` | the page: header (name, one line, with a drawn Claude-style spark after "Claude Code"), one `<article>` card per project, footer with GitHub profile link |
 | `img/` | one image per project, ~1000 px wide, WebP (or SVG for a drawn diagram) |
 | `README.md` | link to the live page at the top, plus the list of projects; keep it in sync with the page |
 | `.nojekyll` | serve the files as they are on GitHub Pages |

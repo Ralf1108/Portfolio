@@ -32,11 +32,7 @@
   header { margin-bottom: 28px; }
   h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 6px; }
   header p { margin: 0; color: var(--muted); }
-  header .made {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px 6px 10px;
-    border-radius: 999px; background: rgba(217, 119, 87, .14); color: var(--text); font-weight: 600; font-size: .95rem;
-  }
-  .made .claude { width: 22px; height: 22px; flex: none; }
+  header .claude { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
   .projects { display: grid; gap: 20px; }
   @media (min-width: 760px) {
     .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -78,8 +74,7 @@
 <main>
   <header>
     <h1>Ralf Kornelius</h1>
-    <p>A few projects I have built while learning Claude Code.</p>
-    <p class="made"><svg class="claude" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L22.9 13.5 M12 12L18.7 17.2 M12 12L15.9 21.7 M12 12L10.7 20.9 M12 12L4.9 21.1 M12 12L4.6 15.0 M12 12L2.1 10.6 M12 12L4.5 6.2 M12 12L7.9 1.8 M12 12L13.2 3.6 M12 12L18.5 3.7 M12 12L20.3 8.6" stroke="#d97757" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>Built with “a little” help of Claude</p>
+    <p>A few projects I have built while learning Claude Code <svg class="claude" viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="M12 12L22.9 13.5 M12 12L18.7 17.2 M12 12L15.9 21.7 M12 12L10.7 20.9 M12 12L4.9 21.1 M12 12L4.6 15.0 M12 12L2.1 10.6 M12 12L4.5 6.2 M12 12L7.9 1.8 M12 12L13.2 3.6 M12 12L18.5 3.7 M12 12L20.3 8.6" stroke="#d97757" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></p>
   </header>
 
   <div class="projects">
