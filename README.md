@@ -9,8 +9,9 @@ A simple overview of my projects:
 - [Sandbox War](https://ralf1108.github.io/SandboxWar/) – 3D combat sandbox with eight vehicles and far too many weapons, in the browser, with multiplayer for up to 8 players
 - [TinkerClick](https://ralf1108.github.io/TinkerClick/) – physics puzzle about building chain reactions, in the browser
 - [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser with eight floors and bosses, up to 4 players on one device or online
-- [Realms of Arkania Mod](https://github.com/Ralf1108/RealmsOfArkaniaMod) – the 1992 DOS RPG Blade of Destiny as readable C source; goal: separate engine and adventure to play new adventures, plus a bug-fix build with 306 fixes
+- [Realms of Arkania Mod](https://github.com/Ralf1108/RealmsOfArkaniaMod/tree/modularisierung) – write your own adventures for the 1992 DOS RPG Blade of Destiny in DSA Script, with a VS Code extension
 - [RunThemAll](https://ralf1108.github.io/RunThemAll/) – old DOS and Windows programs, retro games and whole operating systems in the browser, with encrypted multiplayer
-- [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll and Sandbox War)
+- [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
+- [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay
 
 The page is plain HTML and CSS (`index.html`, screenshots in `img/`), published with GitHub Pages.
