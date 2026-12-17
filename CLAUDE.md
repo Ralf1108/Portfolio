@@ -31,7 +31,7 @@ The conversation with Ralf is in German; everything in this repo is in English.
 - Header: name, the line "A few projects I have built while learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) —
   ✺ is a drawn Claude-style spark (orange SVG, class `claude`, not the official logo) right after "Claude Code", and below a smaller line `<p class="span">`:
   "All built between <first> and <last> · <sum> commits across <n> projects." (written by the script).
-- Second header line `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
+- Below the span line, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
   always with the credit line). The browser plays the MP4 directly; no player, no JavaScript.
 - Footer: "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
