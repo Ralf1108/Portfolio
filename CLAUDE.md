@@ -43,7 +43,7 @@ Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder
   (`<span class="badge">` with a small icon).
 - **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
   otherwise only `View on GitHub` (primary).
-  Games and RunThemAll (Sandbox War, TinkerClick, CouchFight, RunThemAll) say `▶ Play in browser` (green, class `play`) instead of `Open website`.
+  Everything playable (Sandbox War, TinkerClick, CouchFight, RunThemAll, Realms of Arkania Mod) say `▶ Play in browser` (green, class `play`) instead of `Open website`.
 
 ## Projects
 
@@ -59,7 +59,7 @@ With an odd number of cards, the lone card gets `class="solo"` (centered, half w
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
-| Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod (link to branch `modularisierung`, the adventure project) | – |
+| Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod (link to branch `modularisierung`, the adventure project) | https://ralf1108.github.io/RealmsOfArkaniaMod/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
 
