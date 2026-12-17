@@ -3,7 +3,7 @@
 For every card in index.html: first and last own commit and the number of own commits,
 read from the local clone in D:/Projects/<repo> (after `git fetch --all`, all branches,
 author "Ralf" only, because RealmsOfArkaniaMod is a fork). Also updates the header line
-(whole time span, sum of commits, number of projects) and the "as of" date in the footer.
+(whole time span, number of weeks rounded up, sum of commits, number of projects) and the "as of" date in the footer.
 
 Run:  python tools/update_dates.py
 """
@@ -63,8 +63,9 @@ def main():
         s = s.replace(card, new, 1)
         print(f'{title:24} {text}')
     a, b = min(firsts), max(lasts)
+    weeks = -(-((b - a).days + 1) // 7)  # started weeks, rounded up
     s = re.sub(r'All built between .*? projects\.',
-               f'All built between {day(a, a.year != b.year)} and {day(b)} · {total:,} commits across {len(cards)} projects.', s)
+               f'All built between {day(a, a.year != b.year)} and {day(b)} ({weeks} weeks) · {total:,} commits across {len(cards)} projects.', s)
     s = re.sub(r'as of \w+ \d+, \d+\.', f'as of {day(datetime.date.today())}.', s)
     io.open(page, 'w', encoding='utf-8', newline='\n').write(s)
     print(f'{"All":24} {span(a, b)} · {total:,} commits')
