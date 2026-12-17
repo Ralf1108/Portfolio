@@ -61,7 +61,7 @@ In this order:
 - **Tags** (`<div class="tags">`): languages/topics, e.g. `JavaScript · Emulation · Web`.
 - **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
   e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
-- **Buttons** (`<div class="links">`):
+- **Buttons** (`<div class="links">`); every link on the page opens in a new tab (`target="_blank" rel="noopener"`):
   - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
     (CouchFight, Sandbox War, TinkerClick, RunThemAll, Realms of Arkania Mod)
   - other website: `Open website` (blue, `btn primary`) and `GitHub` (BAR Unit Comparer)
