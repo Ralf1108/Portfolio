@@ -43,6 +43,8 @@ In this order:
   - Diagrams come from the repos too, dark like the page: `img/blindswitch.svg` is a copy of
     `Blindswitch/docs/how-it-works.svg`, `img/blindswitchclient.svg` of `BlindSwitchClient/docs/how-it-works.svg`.
     Change them in the repo first (hand-drawn SVGs after `.mmd` templates there), then copy.
+    Mermaid diagrams are rendered dark with mermaid-cli (`mmdc`, installed globally, uses Edge), see
+    BlindSwitchClient/CLAUDE.md; Mermaid suits flowcharts, overview pictures stay hand-drawn.
     A diagram that is not 16:10 gets `class="shot fit"` (shown whole, centered on the dark background).
     Code shown in a drawing is labeled as a sketch.
   - Third-party photos only with a free license, credited in a small line under the tags. Game art of others
