@@ -2,56 +2,78 @@
 
 A one-page portfolio presenting Ralf's projects, shared as a link with other people.
 Live: https://ralf1108.github.io/Portfolio/ (GitHub Pages, branch `main`, folder `/`).
+The conversation with Ralf is in German; everything in this repo is in English.
 
 ## Requirements
 
-- **Keep it simple.** One static `index.html` with inline CSS. No framework, no build step, no JavaScript.
+- **Keep it simple.** One static `index.html` with inline CSS. No framework, no build step, no JavaScript on the page.
 - **Mobile first.** Most visitors open the link on a phone: cards stacked, large tap targets
   (buttons ≥ 46 px high), no horizontal overflow at 375 px width.
 - **Desktop: cards side by side.** From 760 px width two columns (max. page width 1120 px);
   in a row the buttons line up at the bottom of the cards. Below 760 px one column.
-- **All visible text in English** (page, alt texts, README). The conversation with Ralf is in German.
+- **All visible text in English** (page, alt texts, README).
 - **No email address** or other contact data on the page. Only the link to the GitHub profile.
-- Light and dark theme follow the device (`prefers-color-scheme`).
+- Light and dark theme follow the device (`prefers-color-scheme`); colors are CSS variables in `:root`.
 
 ## Structure
 
 | File | Content |
 |---|---|
-| `index.html` | the page: header (name, one line, with a drawn Claude-style spark after "Claude Code"), one `<article>` card per project, footer with GitHub profile link |
-| `img/` | one image per project, ~1000 px wide, WebP (or SVG for a drawn diagram) |
-| `README.md` | link to the live page at the top, plus the list of projects; keep it in sync with the page |
+| `index.html` | the page: header, one `<article>` card per project, footer |
+| `img/` | one image per project, 1000 px wide, WebP (SVG for a drawn diagram) |
+| `tools/update_dates.py` | refreshes all commit dates on the page (see below); not part of the page |
+| `README.md` | link to the live page at the top, then the list of projects; keep it in sync with the page |
 | `.nojekyll` | serve the files as they are on GitHub Pages |
+
+### Header and footer
+
+- Header: name, the line "A few projects I have built while learning Claude Code" followed by a drawn
+  Claude-style spark (orange SVG, class `claude`, not the official logo), and below a smaller line `<p class="span">`:
+  "All built between <first> and <last> · <sum> commits across <n> projects." (written by the script).
+- Footer: "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
 
 ## A project card
 
-- **Screenshot**: taken from the project's GitHub README (`docs/...`) or, if the live site has changed since,
-  a fresh headless-Edge screenshot of the live site, resized to 1000 px wide and
-  converted to WebP. If the repo has no screenshot (e.g. a server), draw a simple SVG in the
-  page's colors based on the README's diagram. Set `width`/`height` on the `<img>`.
-  The image links to the website, or to the repo if there is none.
-  Third-party photos only with a free license, credited in a small line under the tags.
-- **Title**, then **2–3 sentences** describing what it is, based on the README.
-- **Tags**: languages/topics, e.g. `JavaScript · Emulation · Web`.
-- **Dates** under the tags: first and last own commit and the number of own commits
-  (`<div class="dates">`), e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Taken from the local clones in `D:\Projects\<repo>`
-  after `git fetch --all`: `git log --all --author=Ralf --format=%ad --date=short` (own commits only, RealmsOfArkaniaMod is a fork).
-  Refresh all cards, the "as of" date in the footer and the header line `<p class="span">` (earliest first commit,
-  latest last commit, sum of commits, number of projects) whenever the page is updated.
-- **Badge** (optional): a green pill next to the title for a standout feature, e.g. `Multiplayer` on Sandbox War, RunThemAll and CouchFight,
-  `LAN multiplayer` on BAR Level Editor
-  (`<span class="badge">` with a small icon).
-- **Buttons**: `Open website` (primary) and `GitHub` if there is a website;
-  otherwise only `View on GitHub` (primary).
-  Everything playable (Sandbox War, TinkerClick, CouchFight, RunThemAll, Realms of Arkania Mod) say `▶ Play in browser` (green, class `play`) instead of `Open website`.
+In this order:
+
+- **Image** (`<a class="shot">` above the body, 16:10 box, cropped from the top left):
+  - Take it from the project's GitHub README (`docs/...`), or a fresh headless-Edge screenshot of the live site
+    if that shows more than the README. Resize to 1000 px wide, WebP. Set `width`/`height` on the `<img>`.
+  - Crop to 16:10 yourself if important parts would be cut (e.g. BAR Unit Comparer, Realms of Arkania).
+  - No screenshot in the repo (a server, a library): draw a simple SVG in the page's colors
+    (`blindswitch.svg`, `blindswitchclient.svg`). Code shown in a drawing is labeled as a sketch.
+  - Third-party photos only with a free license, credited in a small line under the tags. Game art of others
+    only if Ralf asks for it.
+  - The image links to the website, or to the repo if there is none.
+- **Title** (`<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
+  a people icon): `Multiplayer` on CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
+- **2–3 sentences** describing what it is, based on the README (READMEs may be German, the card is English).
+  A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
+- **Tags** (`<div class="tags">`): languages/topics, e.g. `JavaScript · Emulation · Web`.
+- **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
+  e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
+- **Buttons** (`<div class="links">`):
+  - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
+    (CouchFight, Sandbox War, TinkerClick, RunThemAll, Realms of Arkania Mod)
+  - other website: `Open website` (blue, `btn primary`) and `GitHub` (BAR Unit Comparer)
+  - no website: only `View on GitHub` (blue, `btn primary`)
 
 ## Projects
 
-In this order on the page (desktop: two per row), games first: CouchFight | Sandbox War, TinkerClick | RunThemAll,
-BAR Unit Comparer | BAR Level Editor, Realms of Arkania Mod (alone, centered), BlindSwitch | BlindSwitchClient.
-With an odd number of cards, the lone card gets `class="solo"` (centered, half width on desktop).
+Order on the page (desktop: two per row), games first:
 
-| Project | Repo | Website |
+| Row | Left | Right |
+|---|---|---|
+| 1 | CouchFight | Sandbox War |
+| 2 | TinkerClick | RunThemAll |
+| 3 | BAR Unit Comparer | BAR Level Editor |
+| 4 | Realms of Arkania Mod (alone, centered) | |
+| 5 | BlindSwitch | BlindSwitchClient |
+
+With an odd number of cards, the lone card gets `class="solo"` (centered, half width on desktop).
+The README lists the projects in the same order.
+
+| Project | Repo (local clone in `D:\Projects\<repo>`) | Website |
 |---|---|---|
 | CouchFight | https://github.com/Ralf1108/CouchFight | https://ralf1108.github.io/CouchFight/ |
 | Sandbox War | https://github.com/Ralf1108/SandboxWar | https://ralf1108.github.io/SandboxWar/ |
@@ -59,15 +81,35 @@ With an odd number of cards, the lone card gets `class="solo"` (centered, half w
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
-| Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod (link to branch `modularisierung`, the adventure project) | https://ralf1108.github.io/RealmsOfArkaniaMod/ |
+| Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod | https://ralf1108.github.io/RealmsOfArkaniaMod/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
 
+Notes per project:
+
+- **Realms of Arkania Mod** is a fork (the reconstructed source of *Die Schicksalsklinge*, 1992). The card shows the
+  adventure project on branch `modularisierung` (README there, the GitHub button links to that branch); `main` still
+  carries the older bug-fix README. The browser version needs the player's own game files, so its start page
+  is only a form; the card uses the README screenshot instead.
+- **BlindSwitch / BlindSwitchClient**: the relay server (Go) and the browser library (direct WebRTC links,
+  relay as fallback). Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
+- **BAR Level Editor** has no website; it is a set of Lua tools for the game Beyond All Reason.
+
 ## Workflow
 
-- Adding a project: read its README (GitHub API, no `gh` CLI installed), pick a screenshot, add a
-  card to `index.html`, an entry to `README.md` and a row to the table above.
-- Check the desktop layout (`--window-size=1440,1500`) and the phone layout before committing.
-  Phone: Edge headless with the page in a 375 px wide iframe
-  (a plain `--window-size=390,...` renders wider than 390 px and looks cut off).
-- Commit and push to `main`; GitHub Pages publishes within about a minute.
+- **Add or update a project:** read its README (local clone after `git fetch`, or `raw.githubusercontent.com`;
+  the GitHub API is rate-limited without login, no `gh` CLI installed), check the live site, pick the image,
+  update the card in `index.html`, the entry in `README.md` and the tables above.
+- **Check for new images:** `git log -1 --format=%ad --date=short origin/main -- <image>` in the local clone
+  shows when a README image last changed.
+- **Refresh the dates** on every update: `python tools/update_dates.py` (fetches all clones, counts commits by
+  author "Ralf" on all branches, so forks count only Ralf's own work). Add a new card's repo to `REPOS` in the script.
+- **Check the layout** before committing, with headless Edge
+  (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --headless=new --screenshot=...`):
+  - desktop: `--window-size=1440,4000`
+  - phone: the page in a 375 px wide `<iframe>` of a small helper HTML file, with `--allow-file-access-from-files`
+    (a plain `--window-size=390,...` renders wider and looks cut off)
+  - light theme: `--force-prefers-color-scheme=light --blink-settings=preferredColorScheme=1`
+  - live WebGL games: `--use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=10000`
+- **Commit and push** to `main` after each topic; GitHub Pages publishes within about a minute.
+  Ralf often writes "push" afterwards: check `git status` and push if anything is left.
