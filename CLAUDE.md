@@ -27,8 +27,8 @@ The conversation with Ralf is in German; everything in this repo is in English.
 
 ### Header and footer
 
-- Header: name, the line "A few projects I have built while learning Claude Code" followed by a drawn
-  Claude-style spark (orange SVG, class `claude`, not the official logo), and below a smaller line `<p class="span">`:
+- Header: name, the line "A few projects I have built while learning Claude Code ✺ without writing one line of code." —
+  ✺ is a drawn Claude-style spark (orange SVG, class `claude`, not the official logo) right after "Claude Code", and below a smaller line `<p class="span">`:
   "All built between <first> and <last> · <sum> commits across <n> projects." (written by the script).
 - Footer: "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
 
