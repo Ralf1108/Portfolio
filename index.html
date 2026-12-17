@@ -33,6 +33,11 @@
   h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 6px; }
   header p { margin: 0; color: var(--muted); }
   header p strong { color: var(--text); }
+  header .era { margin-top: 8px; }
+  header .watch { display: inline-block; margin-top: 6px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  header .watch:hover { text-decoration: underline; }
+  header .credit { font-size: .8rem; white-space: nowrap; }
+  header .credit a { color: inherit; }
   header .span { margin-top: 4px; font-size: .9rem; }
   header .claude { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
   .projects { display: grid; gap: 20px; }
@@ -82,6 +87,9 @@
   <header>
     <h1>Ralf Kornelius</h1>
     <p>A few projects I have built while learning Claude Code <svg class="claude" viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="M12 12L22.9 13.5 M12 12L18.7 17.2 M12 12L15.9 21.7 M12 12L10.7 20.9 M12 12L4.9 21.1 M12 12L4.6 15.0 M12 12L2.1 10.6 M12 12L4.5 6.2 M12 12L7.9 1.8 M12 12L13.2 3.6 M12 12L18.5 3.7 M12 12L20.3 8.6" stroke="#d97757" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg> <strong>without writing a single line of code.</strong></p>
+    <p class="era">These are my first steps into a new era – one in which nobody will remember that building projects like these was ever hard.
+      <a class="watch" href="videos/old-school-programmer.mp4">▶ Watch “Old school programmer”</a>
+      <span class="credit">(video: <a href="https://www.tiktok.com/@bennett.reloaded">@bennett.reloaded</a> on TikTok)</span></p>
     <p class="span">All built between Oct 18 and Dec 17, 2026 · 2,102 commits across 9 projects.</p>
   </header>
 

@@ -20,6 +20,7 @@ The conversation with Ralf is in German; everything in this repo is in English.
 | File | Content |
 |---|---|
 | `index.html` | the page: header, one `<article>` card per project, footer |
+| `videos/` | the linked video (MP4, faststart) |
 | `img/` | one image per project, 1000 px wide, WebP (SVG for a drawn diagram) |
 | `tools/update_dates.py` | refreshes all commit dates on the page (see below); not part of the page |
 | `README.md` | link to the live page at the top, then the list of projects; keep it in sync with the page |
@@ -30,6 +31,9 @@ The conversation with Ralf is in German; everything in this repo is in English.
 - Header: name, the line "A few projects I have built while learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) —
   ✺ is a drawn Claude-style spark (orange SVG, class `claude`, not the official logo) right after "Claude Code", and below a smaller line `<p class="span">`:
   "All built between <first> and <last> · <sum> commits across <n> projects." (written by the script).
+- Second header line `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
+  to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
+  always with the credit line). The browser plays the MP4 directly; no player, no JavaScript.
 - Footer: "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
 
 ## A project card
