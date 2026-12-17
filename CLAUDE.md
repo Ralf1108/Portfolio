@@ -43,7 +43,7 @@ In this order:
 - **Image** (`<a class="shot">` above the body, 16:10 box, cropped from the top left):
   - Take it from the project's GitHub README (`docs/...`), or a fresh headless-Edge screenshot of the live site
     if that shows more than the README. Resize to 1000 px wide, WebP. Set `width`/`height` on the `<img>`.
-  - Crop to 16:10 yourself if important parts would be cut (e.g. BAR Unit Comparer, Realms of Arkania).
+  - Crop to 16:10 yourself if important parts would be cut (e.g. BAR Unit Comparer, Schicksalsschmiede).
   - Diagrams come from the repos too, dark like the page: `img/blindswitch.svg` is a copy of
     `Blindswitch/docs/how-it-works.svg`, `img/blindswitchclient.svg` of `BlindSwitchClient/docs/how-it-works.svg`.
     Change them in the repo first (hand-drawn SVGs after `.mmd` templates there), then copy.
@@ -63,7 +63,7 @@ In this order:
   e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
 - **Buttons** (`<div class="links">`); every link on the page opens in a new tab (`target="_blank" rel="noopener"`):
   - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
-    (CouchFight, Sandbox War, TinkerClick, RunThemAll, Realms of Arkania Mod)
+    (CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede)
   - other website: `Open website` (blue, `btn primary`) and `GitHub` (BAR Unit Comparer)
   - no website: only `View on GitHub` (blue, `btn primary`)
 
@@ -76,7 +76,7 @@ Order on the page (desktop: two per row), games first:
 | 1 | CouchFight | Sandbox War |
 | 2 | TinkerClick | RunThemAll |
 | 3 | BAR Unit Comparer | BAR Level Editor |
-| 4 | Realms of Arkania Mod (alone, centered) | |
+| 4 | Schicksalsschmiede (alone, centered) | |
 | 5 | BlindSwitch | BlindSwitchClient |
 
 With an odd number of cards, the lone card gets `class="solo"` (centered, half width on desktop).
@@ -90,16 +90,17 @@ The README lists the projects in the same order.
 | RunThemAll | https://github.com/Ralf1108/RunThemAll | https://ralf1108.github.io/RunThemAll/ |
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
-| Realms of Arkania Mod | https://github.com/Ralf1108/RealmsOfArkaniaMod | https://ralf1108.github.io/RealmsOfArkaniaMod/ |
+| Schicksalsschmiede | https://github.com/Ralf1108/Schicksalsschmiede (local clone: `D:\Projects\RealmsOfArkaniaMod`) | https://ralf1108.github.io/Schicksalsschmiede/ |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
 
 Notes per project:
 
-- **Realms of Arkania Mod** is a fork (the reconstructed source of *Die Schicksalsklinge*, 1992). The card shows the
-  adventure project on branch `modularisierung` (README there, the GitHub button links to that branch); `main` still
-  carries the older bug-fix README. The browser version needs the player's own game files, so its start page
-  is only a form; the card uses the README screenshot instead.
+- **Schicksalsschmiede** (formerly *Realms of Arkania Mod*, repo renamed on Dec 17, 2026) is a fork (the reconstructed
+  source of *Die Schicksalsklinge*, 1992), now an adventure kit with DSA Script, a VS Code extension and a browser version.
+  Its default branch is `modularisierung` (README there); the old `RealmsOfArkaniaMod` URLs give 404. The browser version
+  needs the player's own game files, so its start page is only a form; the card uses the README screenshot
+  (`docs/dsa-script/Example - Develop own adventures.png`) instead.
 - **BlindSwitch / BlindSwitchClient**: the relay server (Go) and the browser library (direct WebRTC links,
   relay as fallback). Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
 - **BAR Level Editor** has no website; it is a set of Lua tools for the game Beyond All Reason.

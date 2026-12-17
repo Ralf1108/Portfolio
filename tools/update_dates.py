@@ -2,7 +2,7 @@
 
 For every card in index.html: first and last own commit and the number of own commits,
 read from the local clone in D:/Projects/<repo> (after `git fetch --all`, all branches,
-author "Ralf" only, because RealmsOfArkaniaMod is a fork). Also updates the header line
+author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the header line
 (whole time span, number of weeks rounded up, sum of commits, number of projects) and the "as of" date in the footer.
 
 Run:  python tools/update_dates.py
@@ -22,7 +22,7 @@ REPOS = {
     'RunThemAll': 'RunThemAll',
     'BAR Unit Comparer': 'BARUnitComparer',
     'BAR Level Editor': 'BARLevelEditor',
-    'Realms of Arkania Mod': 'RealmsOfArkaniaMod',
+    'Schicksalsschmiede': 'RealmsOfArkaniaMod',  # clone folder keeps the old repo name
     'BlindSwitch': 'Blindswitch',
     'BlindSwitchClient': 'BlindSwitchClient',
 }
