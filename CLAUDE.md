@@ -40,8 +40,11 @@ In this order:
   - Take it from the project's GitHub README (`docs/...`), or a fresh headless-Edge screenshot of the live site
     if that shows more than the README. Resize to 1000 px wide, WebP. Set `width`/`height` on the `<img>`.
   - Crop to 16:10 yourself if important parts would be cut (e.g. BAR Unit Comparer, Realms of Arkania).
-  - No screenshot in the repo (a server, a library): draw a simple SVG in the page's colors
-    (`blindswitch.svg`, `blindswitchclient.svg`). Code shown in a drawing is labeled as a sketch.
+  - Diagrams come from the repos too, dark like the page: `img/blindswitch.svg` is a copy of
+    `Blindswitch/docs/how-it-works.svg`, `img/blindswitchclient.svg` of `BlindSwitchClient/docs/how-it-works.svg`.
+    Change them in the repo first (hand-drawn SVGs after `.mmd` templates there), then copy.
+    A diagram that is not 16:10 gets `class="shot fit"` (shown whole, centered on the dark background).
+    Code shown in a drawing is labeled as a sketch.
   - Third-party photos only with a free license, credited in a small line under the tags. Game art of others
     only if Ralf asks for it.
   - The image links to the website, or to the repo if there is none.

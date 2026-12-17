@@ -46,6 +46,8 @@
   }
   .shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
   .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .shot.fit { background: #0f1115; }
+  .shot.fit img { object-fit: contain; object-position: center; }
   .body { flex: 1; display: flex; flex-direction: column; padding: 16px 18px 18px; }
   h2 { font-size: 1.25rem; margin: 0 0 6px; }
   .body p { margin: 0 0 14px; }
@@ -196,8 +198,8 @@
     </article>
 
     <article>
-      <a class="shot" href="https://github.com/Ralf1108/Blindswitch" aria-label="BlindSwitch on GitHub">
-        <img src="img/blindswitch.svg" width="1000" height="625" alt="Diagram: browsers send encrypted packets through the BlindSwitch relay, which cannot read them">
+      <a class="shot fit" href="https://github.com/Ralf1108/Blindswitch" aria-label="BlindSwitch on GitHub">
+        <img src="img/blindswitch.svg" width="970" height="460" alt="Diagram: Alice's browser encrypts; the BlindSwitch relay passes sealed packets and Ethernet frames on to Bob and Carol, whose browsers decrypt them">
       </a>
       <div class="body">
         <h2>BlindSwitch</h2>
