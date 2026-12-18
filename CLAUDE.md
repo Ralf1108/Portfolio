@@ -50,7 +50,7 @@ In this order:
     if that shows more than the README. Resize to 1000 px wide, WebP. Set `width`/`height` on the `<img>`.
   - Crop to 16:10 yourself if important parts would be cut (e.g. BAR Unit Comparer, Schicksalsschmiede).
   - Diagrams come from the repos too, dark like the page: `img/blindswitch.svg` is a copy of
-    `Blindswitch/docs/how-it-works.svg`, `img/blindswitchclient.svg` of `BlindSwitchClient/docs/how-it-works.svg`.
+    `Blindswitch/docs/how-it-works.svg` (without encryption; the version with encryption is only in BlindSwitchClient's README), `img/blindswitchclient.svg` of `BlindSwitchClient/docs/how-it-works.svg`.
     Change them in the repo first (hand-drawn SVGs after `.mmd` templates there), then copy.
     Mermaid diagrams are rendered dark with mermaid-cli (`mmdc`, installed globally, uses Edge), see
     BlindSwitchClient/CLAUDE.md; Mermaid suits flowcharts, overview pictures stay hand-drawn.
