@@ -61,12 +61,16 @@ In this order:
   - The image links to the website, or to the repo if there is none.
 - **Title** (`<h3>`; the section headings are the `<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
   a people icon): `Multiplayer` on CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
+  CouchFight, Sandbox War and RunThemAll also get a blue, clickable `BlindSwitchClient` pill
+  (`<a class="badge tech" href="#blindswitchclient">`, a share icon) that jumps to the BlindSwitchClient card
+  (`<article id="blindswitchclient">`, highlighted with `:target`), to promote the multiplayer library.
+  It is the one link that stays in the same tab.
 - **2–3 sentences** describing what it is, based on the README (READMEs may be German, the card is English).
   A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
 - **Tags** (`<div class="tags">`): languages/topics as small pills, one `<span>` each, e.g. JavaScript, Emulation, Web.
 - **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
   e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
-- **Buttons** (`<div class="links">`); every link on the page opens in a new tab (`target="_blank" rel="noopener"`):
+- **Buttons** (`<div class="links">`); every link to another page opens in a new tab (`target="_blank" rel="noopener"`):
   - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
     (CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede)
   - other website: `Open website` (blue, `btn primary`) and `GitHub` (BAR Unit Comparer)
