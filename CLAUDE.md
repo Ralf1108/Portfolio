@@ -61,6 +61,8 @@ In this order:
   - The image links to the website, or to the repo if there is none.
 - **Title** (`<h3>`; the section headings are the `<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
   a people icon): `Multiplayer` on CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
+  Every card with `▶ Play in browser` gets an orange `Browser` pill (`<span class="badge web">`, a globe icon),
+  after the Multiplayer pill: CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede.
   CouchFight, Sandbox War and RunThemAll also get a blue, clickable `BlindSwitchClient` pill
   (`<a class="badge tech" href="#blindswitchclient">`, a share icon) that jumps to the BlindSwitchClient card
   (`<article id="blindswitchclient">`, highlighted with `:target`), to promote the multiplayer library.
