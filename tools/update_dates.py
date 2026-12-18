@@ -12,6 +12,7 @@ copies of other libraries and of BlindSwitchClient (counted once, in its own rep
 
 Run:  python tools/update_dates.py
 """
+import collections
 import concurrent.futures
 import datetime
 import io
@@ -33,9 +34,10 @@ REPOS = {
     'BlindSwitch': 'Blindswitch',
     'BlindSwitchClient': 'BlindSwitchClient',
 }
-# files that count as code
-CODE = {'.js', '.mjs', '.ts', '.css', '.html', '.py', '.lua', '.ps1', '.bat', '.cmd', '.sh', '.go', '.c', '.cpp', '.h',
-        '.asm', '.abt'}
+# files that count as code, by language
+CODE = {'.js': 'JavaScript', '.mjs': 'JavaScript', '.ts': 'TypeScript', '.lua': 'Lua', '.c': 'C', '.h': 'C',
+        '.cpp': 'C++', '.py': 'Python', '.go': 'Go', '.abt': 'DSA Script', '.html': 'HTML', '.css': 'CSS',
+        '.ps1': 'PowerShell', '.bat': 'Batch', '.cmd': 'Batch', '.sh': 'Shell', '.asm': 'Assembly'}
 # not counted: other people's libraries, the copies of BlindSwitchClient in the games, plain data
 SKIP = re.compile(r'(^|/)(vendor|third_party|node_modules|test-data)/|^LevelEditor/levels/'
                   r'|(^|/)blindswitchClient(/|\.js$)|^site/js/blindswitch/', re.I)
@@ -66,7 +68,7 @@ def git(path, *args):
 
 
 def own_lines(repo):
-    """Non-blank lines of code by Ralf in the default branch as it is now (see the module docstring)."""
+    """Non-blank lines of code by Ralf in the default branch as it is now, per language (see the module docstring)."""
     path = PROJECTS + repo
     git(path, 'remote', 'set-head', 'origin', '-a')         # the default branch may have changed on GitHub
     ref = git(path, 'rev-parse', '--abbrev-ref', 'origin/HEAD').strip()
@@ -83,42 +85,60 @@ def own_lines(repo):
                 n += 1
         return n
 
+    langs = collections.Counter()
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        return sum(pool.map(count, files))
+        for f, n in zip(files, pool.map(count, files)):
+            langs[CODE[os.path.splitext(f)[1].lower()]] += n
+    return langs
 
 
 def main():
     page = 'index.html'
     s = io.open(page, encoding='utf-8').read()
     cards = re.findall(r'    <article[^>]*>.*?</article>\n', s, re.S)
-    firsts, lasts, total, loc = [], [], 0, 0
+    firsts, lasts, total, langs = [], [], 0, collections.Counter()
     for card in cards:
         title = re.search(r'<h3>([^<]*)', card).group(1).strip()
         if title not in REPOS:
             sys.exit(f'No repo known for card "{title}": add it to REPOS in {__file__}')
         dates = own_commits(REPOS[title])
         firsts.append(dates[0]); lasts.append(dates[-1]); total += len(dates)
-        lines = own_lines(REPOS[title]); loc += lines
-        text = f'{span(dates[0], dates[-1])} · {len(dates)} commits'
+        own = own_lines(REPOS[title]); langs += own; lines = sum(own.values())
+        text = f'{span(dates[0], dates[-1])} · {len(dates)} commits · {lines:,} lines of code'
         new = re.sub(r'(<div class="dates"><svg.*?</svg>).*?</div>', lambda m: m.group(1) + text + '</div>', card, flags=re.S)
         s = s.replace(card, new, 1)
-        print(f'{title:24} {text} · {lines:,} lines')
+        print(f'{title:24} {text}')
     a, b = min(firsts), max(lasts)
     weeks = -(-((b - a).days + 1) // 7)  # started weeks, rounded up
     days = (b - a).days + 1
     live = sum('ralf1108.github.io' in card for card in cards)
+    loc = sum(langs.values())
     stats = [(str(weeks), 'weeks', span(a, b), ''),
              (f'{total:,}', 'commits', f'about {round(total / days)} a day', ''),
              (str(len(cards)), 'projects', f'{live} of them run in the browser', ''),
-             (f'{loc:,}', 'lines of code', 'own code, in use today', ''),
+             (f'{loc:,}', 'lines of code', 'own code, in use today · by language ›', ' class="loc"'),
              ('0', 'lines typed by hand', 'all written with Claude Code', ' class="zero"')]
-    items = ''.join(f'      <li{c}><b>{n}</b><span>{label}</span><small>{sub}</small></li>\n' for n, label, sub, c in stats)
+    def tile(n, label, sub, c):
+        inner = f'<b>{n}</b><span>{label}</span><small>{sub}</small>'
+        if c == ' class="loc"':  # opens the popover with the languages (HTML popover, no script)
+            inner = f'<button type="button" popovertarget="langs" aria-label="{n} {label}: show them by language">{inner}</button>'
+        return f'      <li{c}>{inner}</li>\n'
+    items = ''.join(tile(*t) for t in stats)
     s, found = re.subn(r'<ul class="stats">.*?</ul>', lambda m: '<ul class="stats">\n' + items + '    </ul>', s, flags=re.S)
     if found != 1:
         sys.exit('No <ul class="stats"> in the header')
+    top = langs.most_common(1)[0][1]
+    pct = lambda p: f'{p:.0f} %' if p >= .5 else '&lt;1 %'
+    rows = ''.join(f'        <li><span>{lang}</span><i style="--w:{n / top * 100:.1f}%"></i><b>{n:,}</b>'
+                   f'<small>{pct(n / loc * 100)}</small></li>\n' for lang, n in langs.most_common())
+    s, found = re.subn(r'(<ul class="langlist">\n).*?(      </ul>)', lambda m: m.group(1) + rows + m.group(2), s, flags=re.S)
+    if found != 1:
+        sys.exit('No <ul class="langlist"> in the page')
     s = re.sub(r'as of \w+ \d+, \d+\.', f'as of {day(datetime.date.today())}.', s)
     io.open(page, 'w', encoding='utf-8', newline='\n').write(s)
-    print(f'{"All":24} {span(a, b)} · {total:,} commits · {loc:,} lines')
+    print(f'{"All":24} {span(a, b)} · {total:,} commits · {loc:,} lines of code')
+    for lang, n in langs.most_common():
+        print(f'  {lang:22} {n:8,}')
 
 
 if __name__ == '__main__':

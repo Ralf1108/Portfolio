@@ -39,7 +39,9 @@ The conversation with Ralf is in German; everything in this repo is in English.
   number that run in the browser), lines of code (own, in use today) and an orange "0 lines typed by hand".
   Lines of code: non-blank lines `git blame` gives to Ralf in the code files of each default branch, so the fork's
   original code does not count; copies of BlindSwitchClient, other libraries and plain data are skipped (`SKIP` in the
-  script). The script prints the lines per project.
+  script). The lines-of-code tile is a button that opens `<div id="langs" popover>` (HTML popover, no script):
+  lines per language with bars, written by the script into `<ul class="langlist">` (`CODE` maps file types to
+  languages).
 - Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era … was ever hard" with a muted aside `<span class="aside">` (it is about the coding effort – specs, the write–run–fix loop, testing –, the ideas and engineering stay Ralf's) with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
   always with the credit line). A click opens it in an overlay (`<dialog id="video">` with a `<video>`, opened by the script): it plays at once and
@@ -80,7 +82,8 @@ In this order:
   A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
 - **Tags** (`<div class="tags">`): languages/topics as small pills, one `<span>` each, e.g. JavaScript, Emulation, Web.
 - **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
-  e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
+  and the own lines of code, e.g. `Oct 18 – Dec 1, 2026 · 848 commits · 40,263 lines of code`. Never edit by hand,
+  run the script.
 - **Buttons** (`<div class="links">`); every link to another page opens in a new tab (`target="_blank" rel="noopener"`):
   - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
     (CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede)
