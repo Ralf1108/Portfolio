@@ -89,7 +89,7 @@ Three sections, each a heading `<h2 class="sec">` (small caps with a line) and i
 | | TinkerClick | RunThemAll |
 | Tools & mods | BAR Unit Comparer | BAR Level Editor |
 | | Schicksalsschmiede (alone, centered) | |
-| Multiplayer tech | BlindSwitch | BlindSwitchClient |
+| Multiplayer tech | BlindSwitchClient | BlindSwitch |
 
 With an odd number of cards in a section, the lone card gets `class="solo"` (centered, half width on desktop).
 The README lists the projects in the same order.
@@ -103,8 +103,8 @@ The README lists the projects in the same order.
 | BAR Unit Comparer | https://github.com/Ralf1108/BARUnitComparer | https://ralf1108.github.io/BARUnitComparer/ |
 | BAR Level Editor | https://github.com/Ralf1108/BARLevelEditor | – |
 | Schicksalsschmiede | https://github.com/Ralf1108/Schicksalsschmiede (local clone: `D:\Projects\RealmsOfArkaniaMod`) | https://ralf1108.github.io/Schicksalsschmiede/ |
-| BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
+| BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
 
 Notes per project:
 
