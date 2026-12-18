@@ -2,8 +2,8 @@
 
 For every card in index.html: first and last own commit and the number of own commits,
 read from the local clone in D:/Projects/<repo> (after `git fetch --all`, all branches,
-author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the header line
-(whole time span, number of weeks rounded up, sum of commits, number of projects) and the "as of" date in the footer.
+author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the stat tiles in the header
+(number of weeks rounded up with the time span, sum of commits, number of projects) and the "as of" date in the footer.
 
 Run:  python tools/update_dates.py
 """
@@ -53,7 +53,7 @@ def main():
     cards = re.findall(r'    <article[^>]*>.*?</article>\n', s, re.S)
     firsts, lasts, total = [], [], 0
     for card in cards:
-        title = re.search(r'<h2>([^<]*)', card).group(1).strip()
+        title = re.search(r'<h3>([^<]*)', card).group(1).strip()
         if title not in REPOS:
             sys.exit(f'No repo known for card "{title}": add it to REPOS in {__file__}')
         dates = own_commits(REPOS[title])
@@ -64,8 +64,16 @@ def main():
         print(f'{title:24} {text}')
     a, b = min(firsts), max(lasts)
     weeks = -(-((b - a).days + 1) // 7)  # started weeks, rounded up
-    s = re.sub(r'All built between .*? projects\.',
-               f'All built between {day(a, a.year != b.year)} and {day(b)} ({weeks} weeks) · {total:,} commits across {len(cards)} projects.', s)
+    days = (b - a).days + 1
+    live = sum('ralf1108.github.io' in card for card in cards)
+    stats = [(str(weeks), 'weeks', span(a, b), ''),
+             (f'{total:,}', 'commits', f'about {round(total / days)} a day', ''),
+             (str(len(cards)), 'projects', f'{live} of them run in the browser', ''),
+             ('0', 'lines typed by hand', 'all written with Claude Code', ' class="zero"')]
+    items = ''.join(f'      <li{c}><b>{n}</b><span>{label}</span><small>{sub}</small></li>\n' for n, label, sub, c in stats)
+    s, found = re.subn(r'<ul class="stats">.*?</ul>', lambda m: '<ul class="stats">\n' + items + '    </ul>', s, flags=re.S)
+    if found != 1:
+        sys.exit('No <ul class="stats"> in the header')
     s = re.sub(r'as of \w+ \d+, \d+\.', f'as of {day(datetime.date.today())}.', s)
     io.open(page, 'w', encoding='utf-8', newline='\n').write(s)
     print(f'{"All":24} {span(a, b)} · {total:,} commits')

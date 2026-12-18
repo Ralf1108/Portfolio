@@ -13,6 +13,8 @@ The conversation with Ralf is in German; everything in this repo is in English.
   in a row the buttons line up at the bottom of the cards. Below 760 px one column.
 - **All visible text in English** (page, alt texts, README).
 - **No email address** or other contact data on the page. Only the link to the GitHub profile.
+- Decoration stays CSS only: a soft glow behind the header, cards lift on hover (only with a mouse and without
+  `prefers-reduced-motion`).
 - Light and dark theme follow the device (`prefers-color-scheme`); colors are CSS variables in `:root`.
 
 ## Structure
@@ -21,20 +23,23 @@ The conversation with Ralf is in German; everything in this repo is in English.
 |---|---|
 | `index.html` | the page: header, one `<article>` card per project, footer |
 | `videos/` | the linked video (MP4, faststart) |
-| `img/` | one image per project, 1000 px wide, WebP (SVG for a drawn diagram) |
+| `img/` | one image per project, 1000 px wide, WebP (SVG for a drawn diagram); `og.jpg` (1200×630, four screenshots) is the link preview (`og:image`), rebuild it when those screenshots change |
 | `tools/update_dates.py` | refreshes all commit dates on the page (see below); not part of the page |
 | `README.md` | link to the live page at the top, then the list of projects; keep it in sync with the page |
 | `.nojekyll` | serve the files as they are on GitHub Pages |
 
 ### Header and footer
 
-- Header: name, the line "A few projects I have built while learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) —
-  ✺ is a drawn Claude-style spark (orange SVG, class `claude`, not the official logo) right after "Claude Code", and below a smaller line `<p class="span">`:
-  "All built between <first> and <last> (<n> weeks) · <sum> commits across <n> projects." (written by the script).
-- Below the span line, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
+- Header: name (large, gradient from text color to accent), the line `<p class="lead">` "A few projects I have built while
+  learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) – ✺ is a drawn Claude-style spark
+  (orange SVG, class `claude`, not the official logo) right after "Claude Code".
+- Below it four stat tiles `<ul class="stats">` (two per row on phones, four on desktop), written by the script:
+  weeks (with the time span), commits (with the average per day), projects (with the number that run in the browser)
+  and an orange "0 lines typed by hand".
+- Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
   always with the credit line). The browser plays the MP4 directly; no player, no JavaScript.
-- Footer: "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
+- Footer: a button "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
 
 ## A project card
 
@@ -54,11 +59,11 @@ In this order:
   - Third-party photos only with a free license, credited in a small line under the tags. Game art of others
     only if Ralf asks for it.
   - The image links to the website, or to the repo if there is none.
-- **Title** (`<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
+- **Title** (`<h3>`; the section headings are the `<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
   a people icon): `Multiplayer` on CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
 - **2–3 sentences** describing what it is, based on the README (READMEs may be German, the card is English).
   A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
-- **Tags** (`<div class="tags">`): languages/topics, e.g. `JavaScript · Emulation · Web`.
+- **Tags** (`<div class="tags">`): languages/topics as small pills, one `<span>` each, e.g. JavaScript, Emulation, Web.
 - **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
   e.g. `Oct 18 – Dec 1, 2026 · 848 commits`. Never edit by hand, run the script.
 - **Buttons** (`<div class="links">`); every link on the page opens in a new tab (`target="_blank" rel="noopener"`):
@@ -69,17 +74,18 @@ In this order:
 
 ## Projects
 
-Order on the page (desktop: two per row), games first:
+Three sections, each a heading `<h2 class="sec">` (small caps with a line) and its own `<div class="projects">` grid
+(desktop: two cards per row):
 
-| Row | Left | Right |
+| Section | Left | Right |
 |---|---|---|
-| 1 | CouchFight | Sandbox War |
-| 2 | TinkerClick | RunThemAll |
-| 3 | BAR Unit Comparer | BAR Level Editor |
-| 4 | Schicksalsschmiede (alone, centered) | |
-| 5 | BlindSwitch | BlindSwitchClient |
+| Games | CouchFight | Sandbox War |
+| | TinkerClick | RunThemAll |
+| Tools & mods | BAR Unit Comparer | BAR Level Editor |
+| | Schicksalsschmiede (alone, centered) | |
+| Multiplayer tech | BlindSwitch | BlindSwitchClient |
 
-With an odd number of cards, the lone card gets `class="solo"` (centered, half width on desktop).
+With an odd number of cards in a section, the lone card gets `class="solo"` (centered, half width on desktop).
 The README lists the projects in the same order.
 
 | Project | Repo (local clone in `D:\Projects\<repo>`) | Website |
