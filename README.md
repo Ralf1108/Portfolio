@@ -11,7 +11,7 @@ A simple overview of my projects:
 - [BAR Unit Comparer](https://ralf1108.github.io/BARUnitComparer/) – unit catalog and comparison for Beyond All Reason
 - [BAR Level Editor](https://github.com/Ralf1108/BARLevelEditor) – level editor, game modes and BluePrinter for Beyond All Reason, with LAN multiplayer
 - [Schicksalsschmiede](https://ralf1108.github.io/Schicksalsschmiede/) – adventure kit for the 1992 DOS RPG Realms of Arkania: Blade of Destiny: write and play your own adventures in DSA Script, with a VS Code extension or in the browser ([repo](https://github.com/Ralf1108/Schicksalsschmiede))
-- [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay
+- [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay, optionally end-to-end encrypted
 - [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
 
 All of them built between October and December 2026 while learning [Claude Code](https://claude.com/claude-code);

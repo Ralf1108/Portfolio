@@ -67,6 +67,8 @@ In this order:
   (`<a class="badge tech" href="#blindswitchclient">`, a share icon) that jumps to the BlindSwitchClient card
   (`<article id="blindswitchclient">`, highlighted with `:target`), to promote the multiplayer library.
   It is the one link that stays in the same tab.
+  BlindSwitchClient has a purple `Encryption` pill (`badge enc`, lock icon; the client encrypts end-to-end with a
+  password) and a teal `Network` pill (`badge net`); BlindSwitch (the relay, which does not encrypt) only `Network`.
 - **2–3 sentences** describing what it is, based on the README (READMEs may be German, the card is English).
   A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
 - **Tags** (`<div class="tags">`): languages/topics as small pills, one `<span>` each, e.g. JavaScript, Emulation, Web.
