@@ -34,9 +34,12 @@ The conversation with Ralf is in German; everything in this repo is in English.
 - Header: name (large, gradient from text color to accent), the line `<p class="lead">` "A few projects I have built while
   learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) – ✺ is a drawn Claude-style spark
   (orange SVG, class `claude`, not the official logo) right after "Claude Code".
-- Below it four stat tiles `<ul class="stats">` (two per row on phones, four on desktop), written by the script:
-  weeks (with the time span), commits (with the average per day), projects (with the number that run in the browser)
-  and an orange "0 lines typed by hand".
+- Below it five stat tiles `<ul class="stats">` (two per row on phones with the last one spanning the row, five on
+  desktop), written by the script: weeks (with the time span), commits (with the average per day), projects (with the
+  number that run in the browser), lines of code (own, in use today) and an orange "0 lines typed by hand".
+  Lines of code: non-blank lines `git blame` gives to Ralf in the code files of each default branch, so the fork's
+  original code does not count; copies of BlindSwitchClient, other libraries and plain data are skipped (`SKIP` in the
+  script). The script prints the lines per project.
 - Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era … was ever hard" with a muted aside `<span class="aside">` (it is about the coding effort – specs, the write–run–fix loop, testing –, the ideas and engineering stay Ralf's) with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
   always with the credit line). A click opens it in an overlay (`<dialog id="video">` with a `<video>`, opened by the script): it plays at once and

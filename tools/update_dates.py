@@ -3,12 +3,19 @@
 For every card in index.html: first and last own commit and the number of own commits,
 read from the local clone in D:/Projects/<repo> (after `git fetch --all`, all branches,
 author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the stat tiles in the header
-(number of weeks rounded up with the time span, sum of commits, number of projects) and the "as of" date in the footer.
+(number of weeks rounded up with the time span, sum of commits, number of projects, active lines of code) and the
+"as of" date in the footer.
+
+Active lines of code: non-blank lines that `git blame` gives to author "Ralf" in the code files of each repo's default
+branch as it is now. So the fork's original code does not count, nor deleted or rewritten lines. Left out on purpose:
+copies of other libraries and of BlindSwitchClient (counted once, in its own repo) and plain data (SKIP).
 
 Run:  python tools/update_dates.py
 """
+import concurrent.futures
 import datetime
 import io
+import os
 import re
 import subprocess
 import sys
@@ -26,6 +33,12 @@ REPOS = {
     'BlindSwitch': 'Blindswitch',
     'BlindSwitchClient': 'BlindSwitchClient',
 }
+# files that count as code
+CODE = {'.js', '.mjs', '.ts', '.css', '.html', '.py', '.lua', '.ps1', '.bat', '.cmd', '.sh', '.go', '.c', '.cpp', '.h',
+        '.asm', '.abt'}
+# not counted: other people's libraries, the copies of BlindSwitchClient in the games, plain data
+SKIP = re.compile(r'(^|/)(vendor|third_party|node_modules|test-data)/|^LevelEditor/levels/'
+                  r'|(^|/)blindswitchClient(/|\.js$)|^site/js/blindswitch/', re.I)
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 
 
@@ -47,21 +60,49 @@ def own_commits(repo):
     return sorted(datetime.date.fromisoformat(x) for x in out)
 
 
+def git(path, *args):
+    return subprocess.run(['git', '-C', path, *args], capture_output=True, text=True,
+                          encoding='utf-8', errors='replace').stdout
+
+
+def own_lines(repo):
+    """Non-blank lines of code by Ralf in the default branch as it is now (see the module docstring)."""
+    path = PROJECTS + repo
+    git(path, 'remote', 'set-head', 'origin', '-a')         # the default branch may have changed on GitHub
+    ref = git(path, 'rev-parse', '--abbrev-ref', 'origin/HEAD').strip()
+    now = set(git(path, 'ls-tree', '-r', '--name-only', ref).splitlines())
+    touched = set(git(path, 'log', '--author=Ralf', '--format=', '--name-only', ref).splitlines())
+    files = [f for f in now & touched if os.path.splitext(f)[1].lower() in CODE and not SKIP.search(f)]
+
+    def count(f):
+        n, author = 0, ''
+        for line in git(path, 'blame', '--line-porcelain', ref, '--', f).splitlines():
+            if line.startswith('author '):
+                author = line[7:]
+            elif line.startswith('\t') and 'Ralf' in author and line[1:].strip():
+                n += 1
+        return n
+
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        return sum(pool.map(count, files))
+
+
 def main():
     page = 'index.html'
     s = io.open(page, encoding='utf-8').read()
     cards = re.findall(r'    <article[^>]*>.*?</article>\n', s, re.S)
-    firsts, lasts, total = [], [], 0
+    firsts, lasts, total, loc = [], [], 0, 0
     for card in cards:
         title = re.search(r'<h3>([^<]*)', card).group(1).strip()
         if title not in REPOS:
             sys.exit(f'No repo known for card "{title}": add it to REPOS in {__file__}')
         dates = own_commits(REPOS[title])
         firsts.append(dates[0]); lasts.append(dates[-1]); total += len(dates)
+        lines = own_lines(REPOS[title]); loc += lines
         text = f'{span(dates[0], dates[-1])} · {len(dates)} commits'
         new = re.sub(r'(<div class="dates"><svg.*?</svg>).*?</div>', lambda m: m.group(1) + text + '</div>', card, flags=re.S)
         s = s.replace(card, new, 1)
-        print(f'{title:24} {text}')
+        print(f'{title:24} {text} · {lines:,} lines')
     a, b = min(firsts), max(lasts)
     weeks = -(-((b - a).days + 1) // 7)  # started weeks, rounded up
     days = (b - a).days + 1
@@ -69,6 +110,7 @@ def main():
     stats = [(str(weeks), 'weeks', span(a, b), ''),
              (f'{total:,}', 'commits', f'about {round(total / days)} a day', ''),
              (str(len(cards)), 'projects', f'{live} of them run in the browser', ''),
+             (f'{loc:,}', 'lines of code', 'own code, in use today', ''),
              ('0', 'lines typed by hand', 'all written with Claude Code', ' class="zero"')]
     items = ''.join(f'      <li{c}><b>{n}</b><span>{label}</span><small>{sub}</small></li>\n' for n, label, sub, c in stats)
     s, found = re.subn(r'<ul class="stats">.*?</ul>', lambda m: '<ul class="stats">\n' + items + '    </ul>', s, flags=re.S)
@@ -76,7 +118,7 @@ def main():
         sys.exit('No <ul class="stats"> in the header')
     s = re.sub(r'as of \w+ \d+, \d+\.', f'as of {day(datetime.date.today())}.', s)
     io.open(page, 'w', encoding='utf-8', newline='\n').write(s)
-    print(f'{"All":24} {span(a, b)} · {total:,} commits')
+    print(f'{"All":24} {span(a, b)} · {total:,} commits · {loc:,} lines')
 
 
 if __name__ == '__main__':
