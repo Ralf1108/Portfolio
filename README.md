@@ -4,13 +4,13 @@
 
 A simple overview of my projects:
 
-- [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser with eight floors and bosses, up to 4 players on one device or online
+- [Schicksalsschmiede](https://ralf1108.github.io/Schicksalsschmiede/) – adventure kit for the 1992 DOS RPG Realms of Arkania: Blade of Destiny: write and play your own adventures in DSA Script, with a VS Code extension or in the browser ([repo](https://github.com/Ralf1108/Schicksalsschmiede))
+- [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser with nine floors and bosses, up to 4 players on one device or online
 - [Sandbox War](https://ralf1108.github.io/SandboxWar/) – 3D combat sandbox with thirteen vehicles and far too many weapons, in the browser, with multiplayer for up to 8 players
 - [TinkerClick](https://ralf1108.github.io/TinkerClick/) – physics puzzle about building chain reactions, in the browser
-- [RunThemAll](https://ralf1108.github.io/RunThemAll/) – old DOS and Windows programs, retro games and whole operating systems in the browser, with encrypted multiplayer
+- [RunThemAll](https://ralf1108.github.io/RunThemAll/) – old DOS and Windows programs, retro games and whole operating systems in the browser, with encrypted multiplayer, directly between devices where possible
 - [BAR Unit Comparer](https://ralf1108.github.io/BARUnitComparer/) – unit catalog and comparison for Beyond All Reason
 - [BAR Level Editor](https://github.com/Ralf1108/BARLevelEditor) – level editor, game modes and BluePrinter for Beyond All Reason, with LAN multiplayer
-- [Schicksalsschmiede](https://ralf1108.github.io/Schicksalsschmiede/) – adventure kit for the 1992 DOS RPG Realms of Arkania: Blade of Destiny: write and play your own adventures in DSA Script, with a VS Code extension or in the browser ([repo](https://github.com/Ralf1108/Schicksalsschmiede))
 - [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay, optionally end-to-end encrypted
 - [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
 
