@@ -31,7 +31,8 @@ The conversation with Ralf is in German; everything in this repo is in English.
 
 ### Header and footer
 
-- Header: name (large, gradient from text color to accent), the line `<p class="lead">` "A few projects I have built while
+- Header: top right a round GitHub button `<a class="gh">` to github.com/Ralf1108 (icon only on phones, icon and
+  "GitHub" from 760 px), then the name (large, gradient from text color to accent), the line `<p class="lead">` "A few projects I have built while
   learning Claude Code ✺ **without writing a single line of code.**" (bold, `<strong>`) – ✺ is a drawn Claude-style spark
   (orange SVG, class `claude`, not the official logo) right after "Claude Code".
 - Below it five stat tiles `<ul class="stats">` (two per row on phones with the last one spanning the row, five on

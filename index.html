@@ -43,7 +43,17 @@
     -webkit-text-size-adjust: 100%;
   }
   main { max-width: 1120px; margin: 0 auto; padding: 48px 16px 24px; }
-  header { margin-bottom: 8px; }
+  header { margin-bottom: 8px; position: relative; }
+  header h1 { margin-right: 58px; }
+  .gh {
+    position: absolute; top: 0; right: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 46px; height: 46px; padding: 0 12px; box-sizing: border-box; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: .9rem; text-decoration: none;
+  }
+  .gh svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+  .gh span { display: none; }
+  .gh:hover { border-color: var(--accent); }
+  @media (min-width: 760px) { .gh { padding: 0 18px; } .gh span { display: inline; } header h1 { margin-right: 130px; } }
   h1 {
     display: inline-block; font-size: clamp(2.1rem, 7vw, 3.1rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 10px;
     background: linear-gradient(100deg, var(--text) 35%, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -177,6 +187,7 @@
 <body>
 <main>
   <header>
+    <a class="gh" href="https://github.com/Ralf1108" target="_blank" rel="noopener" aria-label="GitHub profile of Ralf1108"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
     <h1>Ralf Kornelius</h1>
     <p class="lead">A few projects I have built while learning Claude Code <svg class="claude" viewBox="0 0 24 24" role="img" aria-label="Claude"><path d="M12 12L22.9 13.5 M12 12L18.7 17.2 M12 12L15.9 21.7 M12 12L10.7 20.9 M12 12L4.9 21.1 M12 12L4.6 15.0 M12 12L2.1 10.6 M12 12L4.5 6.2 M12 12L7.9 1.8 M12 12L13.2 3.6 M12 12L18.5 3.7 M12 12L20.3 8.6" stroke="#d97757" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg> <strong>without writing a single line of code.</strong></p>
     <ul class="stats">
