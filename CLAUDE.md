@@ -6,7 +6,8 @@ The conversation with Ralf is in German; everything in this repo is in English.
 
 ## Requirements
 
-- **Keep it simple.** One static `index.html` with inline CSS. No framework, no build step, no JavaScript on the page.
+- **Keep it simple.** One static `index.html` with inline CSS. No framework, no build step. JavaScript only for the video overlay (one small `<script>` at the end; without it the link
+  opens the MP4 in a new tab).
 - **Mobile first.** Most visitors open the link on a phone: cards stacked, large tap targets
   (buttons ≥ 46 px high), no horizontal overflow at 375 px width.
 - **Desktop: cards side by side.** From 760 px width two columns (max. page width 1120 px);
@@ -38,7 +39,9 @@ The conversation with Ralf is in German; everything in this repo is in English.
   and an orange "0 lines typed by hand".
 - Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era … was ever hard" with a muted aside `<span class="aside">` (it is about the coding effort – specs, the write–run–fix loop, testing –, the ideas and engineering stay Ralf's) with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
-  always with the credit line). The browser plays the MP4 directly; no player, no JavaScript.
+  always with the credit line). A click opens it in an overlay (`<dialog id="video">` with a `<video>`, opened by the script): it plays at once and
+  stops when the overlay closes (✕, Esc or a click next to it; `cancel` and `close` both pause it). Tested over
+  `python -m http.server`: the app's browser pane cannot play the MP4 from a `file://` page.
 - Footer: a button "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
 
 ## A project card
