@@ -4,7 +4,7 @@
 
 A simple overview of my projects:
 
-- [Schicksalsschmiede](https://ralf1108.github.io/Schicksalsschmiede/) – adventure kit for the 1992 DOS RPG Realms of Arkania: Blade of Destiny: write and play your own adventures in DSA Script, with a VS Code extension or in the browser ([repo](https://github.com/Ralf1108/Schicksalsschmiede))
+- [Schicksalsschmiede](https://ralf1108.github.io/Schicksalsschmiede/) – adventure kit for the 1992 DOS RPG Realms of Arkania: Blade of Destiny: write and play your own adventures in DSA Script, with a VS Code extension or in the browser, plus a wiki for beginners ([repo](https://github.com/Ralf1108/Schicksalsschmiede))
 - [CouchFight](https://ralf1108.github.io/CouchFight/) – twin-stick roguelite in the browser with nine floors and bosses, up to 4 players on one device or online
 - [Sandbox War](https://ralf1108.github.io/SandboxWar/) – 3D combat sandbox with thirteen vehicles and far too many weapons, in the browser, with multiplayer for up to 8 players
 - [TinkerClick](https://ralf1108.github.io/TinkerClick/) – physics puzzle about building chain reactions, in the browser

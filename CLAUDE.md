@@ -94,7 +94,8 @@ Four sections, each a heading `<h2 class="sec">` (small caps with a line) and it
 | Multiplayer tech | BlindSwitchClient | BlindSwitch |
 
 With an odd number of cards in a section, the lone card gets `class="solo"` (centered, half width on desktop).
-The featured card also gets `feature`: from 1000 px wide it spans the row with the image left and the text right;
+The featured card also gets `feature`: from 1000 px wide it spans the row with the image left and the text right
+(the image box keeps 16:10, framed and centered next to the text, so nothing is cut off);
 between 760 and 999 px it is a normal solo card (the wide image would be cropped too much there).
 The README lists the projects in the same order.
 
