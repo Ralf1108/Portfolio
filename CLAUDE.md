@@ -36,7 +36,7 @@ The conversation with Ralf is in German; everything in this repo is in English.
 - Below it four stat tiles `<ul class="stats">` (two per row on phones, four on desktop), written by the script:
   weeks (with the time span), commits (with the average per day), projects (with the number that run in the browser)
   and an orange "0 lines typed by hand".
-- Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era …" with a link `▶ Watch “Old school programmer”`
+- Below the tiles, in a framed box (accent border, light accent tint) `<p class="era">`: "These are my first steps into a new era … was ever hard" with a muted aside `<span class="aside">` (it is about the coding effort – specs, the write–run–fix loop, testing –, the ideas and engineering stay Ralf's) with a link `▶ Watch “Old school programmer”`
   to `videos/old-school-programmer.mp4` (third-party TikTok video by @bennett.reloaded, hosted here at Ralf's request,
   always with the credit line). The browser plays the MP4 directly; no player, no JavaScript.
 - Footer: a button "More on github.com/Ralf1108" and `<p class="asof">` with the date of the last refresh (written by the script).
