@@ -130,7 +130,8 @@ Notes per project:
   needs the player's own game files, so its start page is only a form; the card uses the README screenshot
   (`docs/dsa-script/Example - Develop own adventures.png`) instead.
 - **BlindSwitch / BlindSwitchClient**: the relay server (Go) and the browser library (direct WebRTC links,
-  relay as fallback). Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
+  relay as fallback). Encryption and the virtual LAN for emulated PCs (`ethernet.js`) belong to the client, not to the
+  relay. Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
 - **BAR Level Editor** has no website; it is a set of Lua tools for the game Beyond All Reason.
 
 ## Workflow

@@ -11,8 +11,8 @@ A simple overview of my projects:
 - [RunThemAll](https://ralf1108.github.io/RunThemAll/) – old DOS and Windows programs, retro games and whole operating systems in the browser, with encrypted multiplayer, directly between devices where possible
 - [BAR Unit Comparer](https://ralf1108.github.io/BARUnitComparer/) – unit catalog and comparison for Beyond All Reason
 - [BAR Level Editor](https://github.com/Ralf1108/BARLevelEditor) – level editor, game modes and BluePrinter for Beyond All Reason, with LAN multiplayer
-- [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay, optionally end-to-end encrypted
-- [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server and virtual LAN for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
+- [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay, optionally end-to-end encrypted, with a virtual LAN for emulated PCs
+- [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
 
 All of them built between October and December 2026 while learning [Claude Code](https://claude.com/claude-code);
 the page shows the first and last commit of each project.
