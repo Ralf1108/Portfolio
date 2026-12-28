@@ -33,6 +33,7 @@ REPOS = {
     'Schicksalsschmiede': 'RealmsOfArkaniaMod',  # clone folder keeps the old repo name
     'BlindSwitch': 'Blindswitch',
     'BlindSwitchClient': 'BlindSwitchClient',
+    'PrivateBox': 'PrivateBox',
 }
 # files that count as code, by language
 CODE = {'.js': 'JavaScript', '.mjs': 'JavaScript', '.ts': 'TypeScript', '.lua': 'Lua', '.c': 'C', '.h': 'C',

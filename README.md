@@ -13,6 +13,7 @@ A simple overview of my projects:
 - [BAR Level Editor](https://github.com/Ralf1108/BARLevelEditor) – level editor, game modes and BluePrinter for Beyond All Reason, with LAN multiplayer
 - [BlindSwitchClient](https://github.com/Ralf1108/BlindSwitchClient) – JavaScript library that links browser game players directly (WebRTC) and falls back to the BlindSwitch relay, optionally end-to-end encrypted, with a virtual LAN for emulated PCs
 - [BlindSwitch](https://github.com/Ralf1108/Blindswitch) – zero-knowledge relay server for browser games and emulators (multiplayer of RunThemAll, Sandbox War and CouchFight)
+- [PrivateBox](https://github.com/Ralf1108/PrivateBox) – small server for private, end-to-end encrypted mailboxes, with a JavaScript client
 
 All of them built between October and December 2026 while learning [Claude Code](https://claude.com/claude-code);
 the page shows the first and last commit of each project.

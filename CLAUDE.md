@@ -102,7 +102,8 @@ Four sections, each a heading `<h2 class="sec">` (small caps with a line) and it
 | Games | CouchFight | Sandbox War |
 | | TinkerClick | RunThemAll |
 | Tools & mods | BAR Unit Comparer | BAR Level Editor |
-| Multiplayer tech | BlindSwitchClient | BlindSwitch |
+| Network & encryption | BlindSwitchClient | BlindSwitch |
+| | PrivateBox (`class="solo"`) | |
 
 With an odd number of cards in a section, the lone card gets `class="solo"` (centered, half width on desktop).
 The featured card also gets `feature`: from 1000 px wide it spans the row with the image left and the text right
@@ -121,6 +122,7 @@ The README lists the projects in the same order.
 | Schicksalsschmiede | https://github.com/Ralf1108/Schicksalsschmiede (local clone: `D:\Projects\RealmsOfArkaniaMod`) | https://ralf1108.github.io/Schicksalsschmiede/ |
 | BlindSwitchClient | https://github.com/Ralf1108/BlindSwitchClient | – |
 | BlindSwitch | https://github.com/Ralf1108/Blindswitch | – |
+| PrivateBox | https://github.com/Ralf1108/PrivateBox (default branch `master`) | – |
 
 Notes per project:
 
@@ -132,6 +134,9 @@ Notes per project:
 - **BlindSwitch / BlindSwitchClient**: the relay server (Go) and the browser library (direct WebRTC links,
   relay as fallback). Encryption and the virtual LAN for emulated PCs (`ethernet.js`) belong to the client, not to the
   relay. Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
+- **PrivateBox**: server (Go) and JavaScript client in one repo, so the card has the `Encryption` and `Network` pills
+  (the client encrypts, the server stores ciphertext). `img/privatebox.svg` is drawn here, after the Mermaid diagram in
+  its README; the repo has no picture of its own.
 - **BAR Level Editor** has no website; it is a set of Lua tools for the game Beyond All Reason.
 
 ## Workflow
