@@ -79,7 +79,8 @@ In this order:
   It is the one link that stays in the same tab.
   BlindSwitchClient has a purple `Encryption` pill (`badge enc`, lock icon; the client encrypts end-to-end with a
   password) and a teal `Network` pill (`badge net`); BlindSwitch (the relay, which does not encrypt) only `Network`.
-- **2–3 sentences** describing what it is, based on the README (READMEs may be German, the card is English).
+- **Short description:** one sentence `<p>` saying what it is, then 2–3 bullet points `<ul class="points">`, each one line of
+  thought (Ralf: at most 3–5 sentences in total). Based on the README (READMEs may be German, the card is English).
   A key feature may be bold, e.g. `<strong>Multiplayer:</strong> …`.
 - **Tags** (`<div class="tags">`): languages/topics as small pills, one `<span>` each, e.g. JavaScript, Emulation, Web.
 - **Dates** (`<div class="dates">` with a calendar icon): first – last own commit and the number of own commits,
