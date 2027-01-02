@@ -69,11 +69,11 @@ In this order:
     only if Ralf asks for it.
   - The image links to the website, or to the repo if there is none.
 - **Title** (`<h3>`; the section headings are the `<h2>`), optionally with a **badge**: a green pill for a standout feature (`<span class="badge">` with
-  a people icon): `Multiplayer` on CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
+  a people icon): `Multiplayer` on Leos Adventure, CouchFight, Sandbox War and RunThemAll, `LAN multiplayer` on BAR Level Editor.
   Every card that runs in the browser gets an orange `Browser` pill (`<span class="badge web">`, a globe icon),
-  after the Multiplayer pill: CouchFight, Sandbox War, TinkerClick, RunThemAll, BAR Unit Comparer, Schicksalsschmiede,
+  after the Multiplayer pill: Leos Adventure, CouchFight, Sandbox War, TinkerClick, RunThemAll, BAR Unit Comparer, Schicksalsschmiede,
   and BlindSwitchClient (a browser library; there it comes after Encryption and Network).
-  CouchFight, Sandbox War and RunThemAll also get a blue, clickable `BlindSwitchClient` pill
+  Leos Adventure, CouchFight, Sandbox War and RunThemAll also get a blue, clickable `BlindSwitchClient` pill
   (`<a class="badge tech" href="#blindswitchclient">`, a share icon) that jumps to the BlindSwitchClient card
   (`<article id="blindswitchclient">`, highlighted with `:target`), to promote the multiplayer library.
   It is the one link that stays in the same tab.
@@ -88,7 +88,7 @@ In this order:
   run the script.
 - **Buttons** (`<div class="links">`); every link to another page opens in a new tab (`target="_blank" rel="noopener"`):
   - playable in the browser: `▶ Play in browser` (green, `btn primary play`) and `GitHub`
-    (CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede)
+    (Leos Adventure, CouchFight, Sandbox War, TinkerClick, RunThemAll, Schicksalsschmiede)
   - other website: `Open website` (blue, `btn primary`) and `GitHub` (BAR Unit Comparer)
   - no website: only `View on GitHub` (blue, `btn primary`)
 
@@ -100,8 +100,9 @@ Four sections, each a heading `<h2 class="sec">` (small caps with a line) and it
 | Section | Left | Right |
 |---|---|---|
 | Featured | Schicksalsschmiede (`class="solo feature"`, full width) | |
-| Games | CouchFight | Sandbox War |
-| | TinkerClick | RunThemAll |
+| Games | Leos Adventure | CouchFight |
+| | Sandbox War | TinkerClick |
+| | RunThemAll (`class="solo"`) | |
 | Tools & mods | BAR Unit Comparer | BAR Level Editor |
 | Network & encryption | BlindSwitchClient | BlindSwitch |
 | | PrivateBox (`class="solo"`) | |
@@ -114,6 +115,7 @@ The README lists the projects in the same order.
 
 | Project | Repo (local clone in `D:\Projects\<repo>`) | Website |
 |---|---|---|
+| Leos Adventure | https://github.com/Ralf1108/LeosAdventure (local clone: `D:\Projects\Leos Adventure`) | https://ralf1108.github.io/LeosAdventure/ |
 | CouchFight | https://github.com/Ralf1108/CouchFight | https://ralf1108.github.io/CouchFight/ |
 | Sandbox War | https://github.com/Ralf1108/SandboxWar | https://ralf1108.github.io/SandboxWar/ |
 | TinkerClick | https://github.com/Ralf1108/TinkerClick | https://ralf1108.github.io/TinkerClick/ |
@@ -134,7 +136,7 @@ Notes per project:
   (`docs/dsa-script/Example - Develop own adventures.png`) instead.
 - **BlindSwitch / BlindSwitchClient**: the relay server (Go) and the browser library (direct WebRTC links,
   relay as fallback). Encryption and the virtual LAN for emulated PCs (`ethernet.js`) belong to the client, not to the
-  relay. Together they power the multiplayer of RunThemAll, Sandbox War and CouchFight.
+  relay. Together they power the multiplayer of RunThemAll, Sandbox War, CouchFight and Leos Adventure.
 - **PrivateBox**: server (Go) and JavaScript client in one repo, so the card has the `Encryption` and `Network` pills
   (the client encrypts, the server stores ciphertext). `img/privatebox.svg` is drawn here, after the Mermaid diagram in
   its README; the repo has no picture of its own.
@@ -148,7 +150,8 @@ Notes per project:
 - **Check for new images:** `git log -1 --format=%ad --date=short origin/main -- <image>` in the local clone
   shows when a README image last changed.
 - **Refresh the dates** on every update: `python tools/update_dates.py` (fetches all clones, counts commits by
-  author "Ralf" on all branches, so forks count only Ralf's own work). Add a new card's repo to `REPOS` in the script.
+  author "Ralf" on all branches on GitHub, so forks count only Ralf's own work and unpushed commits or local
+  backup branches do not count). Add a new card's repo to `REPOS` in the script.
 - **Check the layout** before committing, with headless Edge
   (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe --headless=new --screenshot=...`):
   - desktop: `--window-size=1440,4000`

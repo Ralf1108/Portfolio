@@ -1,8 +1,8 @@
 """Refresh the commit dates on the portfolio page.
 
 For every card in index.html: first and last own commit and the number of own commits,
-read from the local clone in D:/Projects/<repo> (after `git fetch --all`, all branches,
-author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the stat tiles in the header
+read from the local clone in D:/Projects/<repo> (after `git fetch`, all branches on GitHub; local
+branches do not count, a backup of a rewritten history would count every commit twice; author "Ralf" only, because Schicksalsschmiede is a fork). Also updates the stat tiles in the header
 (number of weeks rounded up with the time span, sum of commits, number of projects, active lines of code) and the
 "as of" date in the footer.
 
@@ -24,6 +24,7 @@ import sys
 PROJECTS = 'D:/Projects/'
 # card title -> repo folder
 REPOS = {
+    'Leos Adventure': 'Leos Adventure',  # clone folder with a space
     'CouchFight': 'CouchFight',
     'Sandbox War': 'SandboxWar',
     'TinkerClick': 'TinkerClick',
@@ -57,8 +58,8 @@ def span(a, b):
 
 def own_commits(repo):
     path = PROJECTS + repo
-    subprocess.run(['git', '-C', path, 'fetch', '-q', '--all'], check=False)
-    out = subprocess.run(['git', '-C', path, 'log', '--all', '--author=Ralf', '--format=%ad', '--date=short'],
+    subprocess.run(['git', '-C', path, 'fetch', '-q', 'origin'], check=False)
+    out = subprocess.run(['git', '-C', path, 'log', '--remotes=origin', '--author=Ralf', '--format=%ad', '--date=short'],
                          capture_output=True, text=True, check=True).stdout.split()
     return sorted(datetime.date.fromisoformat(x) for x in out)
 
@@ -98,13 +99,15 @@ def main():
     s = io.open(page, encoding='utf-8').read()
     cards = re.findall(r'    <article[^>]*>.*?</article>\n', s, re.S)
     firsts, lasts, total, langs = [], [], 0, collections.Counter()
-    for card in cards:
-        title = re.search(r'<h3>([^<]*)', card).group(1).strip()
+    titles = [re.search(r'<h3>([^<]*)', card).group(1).strip() for card in cards]
+    for title in titles:
         if title not in REPOS:
             sys.exit(f'No repo known for card "{title}": add it to REPOS in {__file__}')
-        dates = own_commits(REPOS[title])
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:  # a few repos at a time
+        results = list(pool.map(lambda t: (own_commits(REPOS[t]), own_lines(REPOS[t])), titles))
+    for card, title, (dates, own) in zip(cards, titles, results):
         firsts.append(dates[0]); lasts.append(dates[-1]); total += len(dates)
-        own = own_lines(REPOS[title]); langs += own; lines = sum(own.values())
+        langs += own; lines = sum(own.values())
         text = f'{span(dates[0], dates[-1])} · {len(dates)} commits · {lines:,} lines of code'
         new = re.sub(r'(<div class="dates"><svg.*?</svg>).*?</div>', lambda m: m.group(1) + text + '</div>', card, flags=re.S)
         s = s.replace(card, new, 1)
